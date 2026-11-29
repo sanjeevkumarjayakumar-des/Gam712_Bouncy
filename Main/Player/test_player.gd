@@ -1,6 +1,7 @@
 extends RigidBody2D
 
 @onready var statlabel: Label = $Sprite2D/statlabel
+@onready var camera_2d: Camera2D = $Camera2D
 
 var on_air: bool
 
@@ -19,6 +20,10 @@ func _ready() -> void:
 	if not is_multiplayer_authority():
 		freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
 		freeze = true
+	
+	camera_2d.enabled = is_multiplayer_authority()
+	if is_multiplayer_authority():
+		camera_2d.make_current()
 
 func switch_hunter() -> void:
 	if GameStateGlobal.curr_hunter == "A":
@@ -60,7 +65,11 @@ func _on_tag_area_player_body_entered(body: Node2D) -> void:
 	if not multiplayer.is_server() or not is_hunter:
 		return
 	if body != self and body.has_method("can_be_tagged") and body.can_be_tagged():
-		print("Player ", body.name, " was tagged by ", name)
+		if not GameStateGlobal.can_tag_now():
+			return
+		GameStateGlobal.start_tag_cooldown()
+
+		GameStateGlobal.update_Score(GameStateGlobal.curr_hunter)
 		switch_hunter()
 		body.set_hunter.rpc(true)
 		set_hunter.rpc(false)

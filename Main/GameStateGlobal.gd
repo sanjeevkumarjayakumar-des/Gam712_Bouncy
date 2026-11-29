@@ -5,6 +5,18 @@ var curr_hunter: String = "A"
 var A_score: int = 0
 var B_score: int = 0
 
+
+var tag_cooldown_ms: int = 2000  # 2 seconds
+var last_tag_time: int = -100000
+
+func can_tag_now() -> bool:
+	return Time.get_ticks_msec() - last_tag_time >= tag_cooldown_ms
+
+func start_tag_cooldown() -> void:
+	last_tag_time = Time.get_ticks_msec()
+
+
+
 func _ready() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)
 

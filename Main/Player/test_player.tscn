@@ -1,11 +1,61 @@
 [gd_scene format=3 uid="uid://1d4sek6u7vv7"]
 
-[ext_resource type="Texture2D" uid="uid://v8t3klc4naqv" path="res://icon.svg" id="1_7v4oq"]
 [ext_resource type="Script" uid="uid://yke28jc6cm1n" path="res://Main/Player/test_player.gd" id="1_ghw51"]
+[ext_resource type="Texture2D" uid="uid://4vhikj3lxmd8" path="res://Main/froggo-Sheet.png" id="2_rmjyp"]
 [ext_resource type="Script" uid="uid://oao07sspqnu5" path="res://Main/Player/grapple_controller.gd" id="3_rmjyp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghw51"]
-size = Vector2(71, 69)
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmjyp"]
+atlas = ExtResource("2_rmjyp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwap3"]
+atlas = ExtResource("2_rmjyp")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ni8kq"]
+atlas = ExtResource("2_rmjyp")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aophc"]
+atlas = ExtResource("2_rmjyp")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpygo"]
+atlas = ExtResource("2_rmjyp")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgfjs"]
+atlas = ExtResource("2_rmjyp")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ghw51"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmjyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwap3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ni8kq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aophc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpygo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgfjs")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rmjyp"]
+radius = 44.229515
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ghw51"]
 properties/0/path = NodePath(".:position")
@@ -22,33 +72,31 @@ properties/3/spawn = true
 properties/3/replication_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rmjyp"]
-size = Vector2(73, 86.5)
+size = Vector2(93, 78)
 
 [node name="test_player" type="RigidBody2D" unique_id=1040820751]
 script = ExtResource("1_ghw51")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1210597845]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_7v4oq")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=185721368]
+texture_filter = 3
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ghw51")
+autoplay = "default"
 
 [node name="statlabel" type="Label" parent="Sprite2D" unique_id=2095769573]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -115.5
-offset_top = -112.0
-offset_right = -12.5
-offset_bottom = -70.0
-grow_horizontal = 2
-size_flags_horizontal = 2
-size_flags_vertical = 2
-theme_override_font_sizes/font_size = 30
+offset_left = -32.0
+offset_top = -44.0
+offset_right = 71.0
+offset_bottom = -2.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 20
 text = "Hunter"
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=306353564]
-position = Vector2(1, 1)
-shape = SubResource("RectangleShape2D_ghw51")
+position = Vector2(0.5, 3)
+shape = SubResource("CircleShape2D_rmjyp")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1171257171]
 replication_config = SubResource("SceneReplicationConfig_ghw51")
@@ -61,15 +109,17 @@ target_position = Vector2(350, 0)
 
 [node name="Line2D" type="Line2D" parent="GrappleController" unique_id=544409541]
 points = PackedVector2Array(0, 0, 0, 0)
+width = 12.0
+default_color = Color(0.9794741, 0.6583001, 0.8808099, 1)
 
 [node name="TagAreaPlayer" type="Area2D" parent="." unique_id=1849188]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TagAreaPlayer" unique_id=2042699397]
-position = Vector2(0.5, -4.25)
+position = Vector2(0.5, 3)
 shape = SubResource("RectangleShape2D_rmjyp")
 debug_color = Color(0.70606744, 0.10080149, 0.30258736, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1180874851]
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(1.2, 1.2)
 
 [connection signal="body_entered" from="TagAreaPlayer" to="." method="_on_tag_area_player_body_entered"]
