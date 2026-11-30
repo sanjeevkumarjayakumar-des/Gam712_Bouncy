@@ -14,9 +14,6 @@ size = Vector2(1152.25, 75.75)
 properties/0/path = NodePath("Score_UI/Control/PanelContainer/MarginContainer/hbox/HBoxContainer/ScoreA:text")
 properties/0/spawn = true
 properties/0/replication_mode = 1
-properties/1/path = NodePath("Score_UI/Control/PanelContainer/MarginContainer/hbox/HBoxContainer2/ScoreB:text")
-properties/1/spawn = true
-properties/1/replication_mode = 1
 
 [node name="TestLevel" type="Node2D" unique_id=1171527467]
 
@@ -356,13 +353,13 @@ mouse_filter = 2
 [node name="PanelContainer" type="PanelContainer" parent="Score_UI/Control" unique_id=612986190]
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.36979166
-anchor_top = -0.022222219
-anchor_right = 0.6302083
-anchor_bottom = 0.07037037
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_right = 250.0
+offset_bottom = 100.0
 grow_horizontal = 2
-metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="Score_UI/Control/PanelContainer" unique_id=946373237]
 layout_mode = 2
@@ -383,23 +380,9 @@ alignment = 1
 [node name="Text" type="Label" parent="Score_UI/Control/PanelContainer/MarginContainer/hbox/HBoxContainer" unique_id=2034924669]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
-text = "A Score: "
+text = "Time Left: "
 
 [node name="ScoreA" type="Label" parent="Score_UI/Control/PanelContainer/MarginContainer/hbox/HBoxContainer" unique_id=768409879]
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "0"
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="Score_UI/Control/PanelContainer/MarginContainer/hbox" unique_id=210419789]
-layout_mode = 2
-alignment = 1
-
-[node name="Text" type="Label" parent="Score_UI/Control/PanelContainer/MarginContainer/hbox/HBoxContainer2" unique_id=105427027]
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "B Score: "
-
-[node name="ScoreB" type="Label" parent="Score_UI/Control/PanelContainer/MarginContainer/hbox/HBoxContainer2" unique_id=275435670]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "0"

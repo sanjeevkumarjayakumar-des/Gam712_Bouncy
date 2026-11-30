@@ -16,27 +16,34 @@ func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
 func _ready() -> void:
+	add_to_group("players")
 	_update_label()
 	if not is_multiplayer_authority():
 		freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
 		freeze = true
+		
 	
 	camera_2d.enabled = is_multiplayer_authority()
 	if is_multiplayer_authority():
 		camera_2d.make_current()
 
-func switch_hunter() -> void:
-	if GameStateGlobal.curr_hunter == "A":
-		GameStateGlobal.curr_hunter = "B"
-	else:
-		GameStateGlobal.curr_hunter = "A"
+func setup_player_name():
+	statlabel.text = GameStateGlobal.player_name
+
+
+
+func get_pname():
+	return statlabel.text
+
+
 
 func _update_label() -> void:
+	setup_player_name()
 	if is_hunter:
-		statlabel.text = "Hunter"
+		#statlabel.text = "Hunter"
 		$Sprite2D.self_modulate = Color(0.672, 0.0, 0.0, 1.0)
 	else:
-		statlabel.text = "Player"
+		#statlabel.text = "Player"
 		$Sprite2D.self_modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 func can_be_tagged() -> bool:
@@ -69,7 +76,5 @@ func _on_tag_area_player_body_entered(body: Node2D) -> void:
 			return
 		GameStateGlobal.start_tag_cooldown()
 
-		GameStateGlobal.update_Score(GameStateGlobal.curr_hunter)
-		switch_hunter()
 		body.set_hunter.rpc(true)
 		set_hunter.rpc(false)
