@@ -1,7 +1,54 @@
 [gd_scene format=3 uid="uid://dg1882ph1ub4e"]
 
+[ext_resource type="Script" uid="uid://dk1ewvtfv3tuv" path="res://Main/Interactables/booster.gd" id="1_lbvps"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbvps"]
+size = Vector2(112, 61)
+
 [node name="Node2D" type="Node2D" unique_id=1178266521]
+script = ExtResource("1_lbvps")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1480428741]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -9.0
+offset_right = 43.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.029506557, 0.029506557, 0.029506557, 1)
+
+[node name="boost_area" type="Area2D" parent="." unique_id=524166956]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boost_area" unique_id=833356714]
+position = Vector2(-3, -4.5)
+shape = SubResource("RectangleShape2D_lbvps")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=386249904]
+self_modulate = Color(4.467135e-06, 0.25533378, 0.03181664, 1)
+amount = 30
+lifetime = 0.7
+speed_scale = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(50, 20)
+gravity = Vector2(0, -980)
+damping_min = 8.911
+damping_max = 8.911
+scale_amount_min = 0.0
+scale_amount_max = 5.0
+
+[node name="Label" type="Label" parent="." unique_id=104975528]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "BOOST"
+
+[connection signal="body_entered" from="boost_area" to="." method="_on_boost_area_body_entered"]

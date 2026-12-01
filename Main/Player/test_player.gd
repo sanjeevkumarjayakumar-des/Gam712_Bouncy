@@ -31,6 +31,10 @@ func setup_player_name():
 	statlabel.text = GameStateGlobal.player_name
 
 
+func Boost():
+	print(" player boosted ")
+	apply_impulse(Vector2(5, -2900), Vector2(0, 0))
+
 
 func get_pname():
 	return statlabel.text
