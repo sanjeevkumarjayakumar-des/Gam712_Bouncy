@@ -54,7 +54,7 @@ func can_be_tagged() -> bool:
 func set_hunter(value: bool) -> void:
 	if multiplayer.get_remote_sender_id() not in [0, 1]:
 		return
-	is_hunter = value  # the setter updates the label and color
+	is_hunter = value  
 
 func _physics_process(_delta: float) -> void:
 	if !is_multiplayer_authority():

@@ -11,7 +11,7 @@ var round_length: int = 60        # seconds per round
 var time_left: float = 0.0
 var timer_running: bool = false
 var time_display: int = 0         # what every screen shows
-var round_message: String = ""    # shown instead of the time (e.g. BOOM)
+var round_message: String = ""    
 var _last_sent: int = -1
 var _exploding: bool = false
 
@@ -26,7 +26,6 @@ func _ready() -> void:
 
 func _on_peer_connected(_id: int) -> void:
 	if multiplayer.is_server():
-		# start the first round once two players are in
 		if not timer_running and not _exploding and multiplayer.get_peers().size() >= 2:
 			start_round()
 
