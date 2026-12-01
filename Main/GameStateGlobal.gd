@@ -7,7 +7,7 @@ var tag_cooldown_ms: int = 2000  # 2 seconds
 var last_tag_time: int = -100000
 
 # Round timer
-var round_length: int = 30        # seconds per round
+var round_length: int = 60        # seconds per round
 var time_left: float = 0.0
 var timer_running: bool = false
 var time_display: int = 0         # what every screen shows
