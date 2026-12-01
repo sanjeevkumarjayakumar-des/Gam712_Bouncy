@@ -1,12 +1,13 @@
 extends Node
 
-const PORT: int = 40001
+const PORT: int = 7777
 const MAX_CLIENTS: int = 4
 
-var ip_address: String = "10.144.254.122" # change to the host's IP to play across machines
+var ip_address: String = "10.144.254.142" # change to the host's IP to play across machines
 var peer: ENetMultiplayerPeer
 
 func _ready() -> void:
+	multiplayer.connected_to_server.connect(func(): print("connected to server"))
 	multiplayer.peer_connected.connect(func(id): print("Peer joined: ", id))
 	multiplayer.peer_disconnected.connect(func(id): print("Peer left: ", id))
 	multiplayer.connection_failed.connect(func(): print("Connection failed"))
@@ -22,6 +23,7 @@ func start_server() -> bool:
 	return true
 
 func start_client() -> bool:
+	print("connecting to", ip_address, ":", PORT)
 	peer = ENetMultiplayerPeer.new()
 	var err := peer.create_client(ip_address, PORT)
 	if err != OK:
