@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dlohngny8l11b"]
 
-[ext_resource type="Texture2D" uid="uid://brkh61l4vavvg" path="res://Main/Player/test_bg.png" id="1_u2j5n"]
 [ext_resource type="Script" uid="uid://b1nhnlastpfii" path="res://Main/Levels/HighLevel_multiplayer_spawner.gd" id="2_rkn3d"]
 [ext_resource type="PackedScene" uid="uid://1d4sek6u7vv7" path="res://Main/Player/test_player.tscn" id="3_d0oil"]
 [ext_resource type="PackedScene" uid="uid://c8cq1c54ynyvq" path="res://Main/Enemy/test_enemy.tscn" id="3_ovh4g"]
@@ -18,20 +17,18 @@ properties/0/replication_mode = 1
 
 [node name="TestLevel" type="Node2D" unique_id=1171527467]
 
-[node name="ColorRect" type="TextureRect" parent="." unique_id=1645849534]
-self_modulate = Color(0.9268064, 0.9268064, 0.92680633, 1)
+[node name="ColorRect" type="ColorRect" parent="." unique_id=197650795]
 texture_filter = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -3687.0
-offset_top = -980.0
-offset_right = 7112.0
+offset_left = -1901.0
+offset_top = -1512.0
+offset_right = 6531.0
 offset_bottom = 4121.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_u2j5n")
-expand_mode = 2
+color = Color(0.047058824, 0.07058824, 0.11764706, 0.87058824)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=113848666]
 position = Vector2(4, 2527)
@@ -395,8 +392,8 @@ replication_config = SubResource("SceneReplicationConfig_gswn4")
 position = Vector2(2168, 2401)
 
 [node name="Node2D4" parent="." unique_id=852877142 instance=ExtResource("7_delfd")]
-position = Vector2(141.00008, 1996.9999)
-rotation = 0.2905115
+position = Vector2(488.99994, 2104)
+rotation = 0.70401573
 
 [node name="Node2D2" parent="." unique_id=204505002 instance=ExtResource("7_delfd")]
 position = Vector2(3847, 2202)
@@ -405,3 +402,9 @@ rotation = -0.48494095
 [node name="Node2D3" parent="." unique_id=213745355 instance=ExtResource("7_delfd")]
 position = Vector2(851.9999, 1088)
 rotation = 0.36690176
+
+[node name="sp1" type="Marker2D" parent="." unique_id=671414676 groups=["spawn_points"]]
+position = Vector2(594, 1794)
+
+[node name="sp2" type="Marker2D" parent="." unique_id=1810206261 groups=["spawn_points"]]
+position = Vector2(3376, 2175)

@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://cx7qyyx5ov5er"]
+
+[ext_resource type="Texture2D" uid="uid://cf310hk83r7e3" path="res://Main/froggo_game_bg.png" id="1_dnbd8"]
+[ext_resource type="Script" uid="uid://bpa5kvi8wuf10" path="res://Main/menu.gd" id="1_m45yp"]
+[ext_resource type="Texture2D" uid="uid://4vhikj3lxmd8" path="res://Main/froggo-Sheet.png" id="1_qy8vk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dnbd8"]
+bg_color = Color(0.8509804, 0.99215686, 0.8666667, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l77db"]
+bg_color = Color(0.73333335, 0.84313726, 0.44705883, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m45yp"]
+bg_color = Color(0.30588236, 0.8, 0.37254903, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnbd8"]
+atlas = ExtResource("1_qy8vk")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m45yp"]
+atlas = ExtResource("1_qy8vk")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l77db"]
+atlas = ExtResource("1_qy8vk")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnt3r"]
+atlas = ExtResource("1_qy8vk")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rp3y"]
+atlas = ExtResource("1_qy8vk")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpckd"]
+atlas = ExtResource("1_qy8vk")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pf116"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnbd8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m45yp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l77db")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnt3r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rp3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpckd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="menu" type="Node2D" unique_id=1308298191]
+script = ExtResource("1_m45yp")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1933035666]
+layer = -1
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=742277764]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=210310812]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_dnbd8")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=354474937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 80
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer" unique_id=330229140]
+layout_mode = 2
+theme_override_constants/separation = 200
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=421028240]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "EXPLODING FROGS"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=830287298]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_dnbd8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l77db")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m45yp")
+text = "PLAY"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=727401497]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 3
+position = Vector2(1517, 919.99994)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_pf116")
+autoplay = "default"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=116560694]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 3
+position = Vector2(1735, 919)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_pf116")
+autoplay = "default"
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." unique_id=108661382]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 3
+position = Vector2(1560.0001, 972)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_pf116")
+autoplay = "default"
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="." unique_id=1931043412]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 3
+position = Vector2(174.00012, 918.99994)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_pf116")
+autoplay = "default"
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="." unique_id=1351139578]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 3
+position = Vector2(392, 918)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_pf116")
+autoplay = "default"
+
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="." unique_id=289583615]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 3
+position = Vector2(217.00012, 971)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_pf116")
+autoplay = "default"
+
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="." unique_id=905451665]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 3
+position = Vector2(1501.0001, 248.99998)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_pf116")
+autoplay = "default"
+
+[node name="AnimatedSprite2D8" type="AnimatedSprite2D" parent="." unique_id=2018523661]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 3
+position = Vector2(386, 77)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_pf116")
+autoplay = "default"
+
+[connection signal="pressed" from="CanvasLayer/Control/MarginContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

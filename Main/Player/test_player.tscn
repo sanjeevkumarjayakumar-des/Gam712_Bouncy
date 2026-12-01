@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yke28jc6cm1n" path="res://Main/Player/test_player.gd" id="1_ghw51"]
 [ext_resource type="Texture2D" uid="uid://4vhikj3lxmd8" path="res://Main/froggo-Sheet.png" id="2_rmjyp"]
+[ext_resource type="Texture2D" uid="uid://cvhy6xiwnrvrd" path="res://Main/froggo_explode-Sheet.png" id="3_kwap3"]
 [ext_resource type="Script" uid="uid://oao07sspqnu5" path="res://Main/Player/grapple_controller.gd" id="3_rmjyp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rmjyp"]
@@ -28,6 +29,46 @@ region = Rect2(256, 0, 64, 64)
 atlas = ExtResource("2_rmjyp")
 region = Rect2(320, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwwia"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3hyk"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7yi2"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kf7dq"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndxqn"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jwx4"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rldkx"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayd56"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tq1ki"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7e8h"]
+atlas = ExtResource("3_kwap3")
+region = Rect2(576, 0, 64, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ghw51"]
 animations = [{
 "frames": [{
@@ -51,7 +92,42 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 6.0
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwwia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3hyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7yi2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kf7dq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndxqn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jwx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rldkx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayd56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tq1ki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7e8h")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rmjyp"]
@@ -75,6 +151,7 @@ properties/3/replication_mode = 1
 size = Vector2(93, 78)
 
 [node name="test_player" type="RigidBody2D" unique_id=1040820751]
+gravity_scale = 0.4
 script = ExtResource("1_ghw51")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=185721368]
@@ -120,6 +197,6 @@ shape = SubResource("RectangleShape2D_rmjyp")
 debug_color = Color(0.70606744, 0.10080149, 0.30258736, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1180874851]
-zoom = Vector2(1.2, 1.2)
+zoom = Vector2(1.5, 1.5)
 
 [connection signal="body_entered" from="TagAreaPlayer" to="." method="_on_tag_area_player_body_entered"]

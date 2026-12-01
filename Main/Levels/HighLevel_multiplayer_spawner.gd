@@ -11,6 +11,13 @@ func _ready() -> void:
 	spawn_function = _spawn_custom
 	multiplayer.peer_connected.connect(_add_player)
 	multiplayer.peer_disconnected.connect(_remove_player)
+	HighLevelNetworkHandler.server_started.connect(_on_server_started)
+
+
+
+func _on_server_started() -> void:
+	_add_player(1)
+
 
 func _add_player(id: int) -> void:
 	if not multiplayer.is_server():
@@ -18,7 +25,8 @@ func _add_player(id: int) -> void:
 
 	var make_hunter: bool = GameStateGlobal.can_be_hunter
 	GameStateGlobal.can_be_hunter = false
-
+	if make_hunter:
+		GameStateGlobal.bomb_holder = id
 	var pos: Vector2 = spawn_origin + Vector2(spawn_spacing * _spawn_count, 0)
 	_spawn_count += 1
 

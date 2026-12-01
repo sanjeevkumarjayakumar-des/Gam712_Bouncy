@@ -6,6 +6,10 @@ const MAX_CLIENTS: int = 4
 var ip_address: String = "localhost" # change to the host's IP to play across machines
 var peer: ENetMultiplayerPeer
 
+
+signal server_started
+
+
 func _ready() -> void:
 	multiplayer.connected_to_server.connect(func(): print("connected to server"))
 	multiplayer.peer_connected.connect(func(id): print("Peer joined: ", id))
@@ -20,6 +24,7 @@ func start_server() -> bool:
 		push_error("Server failed: %s" % error_string(err))
 		return false
 	multiplayer.multiplayer_peer = peer
+	server_started.emit()
 	return true
 
 func start_client() -> bool:
